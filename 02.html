@@ -1,0 +1,158 @@
+<meta charset="UTF-8">
+<script>
+        //    ## Problema 2: Gestor de Notas e Médias de Alunos
+    // Contexto: Um professor precisa de um sistema para registrar as notas dos seus 5 alunos em 4 bimestres, calcular médias e identificar alunos com desempenho baixo.
+
+    // Requisitos:
+    // 1. Função para validar notas: Valide se a nota está entre 0 e 10 (use while).
+    // 2. Função para adicionar notas: Insira as 4 notas de cada aluno usando for.
+    // 3. Função para calcular média: Use for para somar as notas e calcular a média.
+    // 4. Função para classificar desempenho: Use if...else aninhado:
+    // 	 - Média >= 9: Excelente
+    // 	 - Média >= 7: Bom
+    // 	 - Média >= 5: Regular
+    // 	 - Média < 5: Insuficiente
+    // 5. Função para gerar relatório: Mostre o nome, notas, média e classificação de cada aluno.
+
+    // Dados Iniciais:
+    
+    // javascript
+    // let alunos = ["João", "Maria", "Pedro", "Ana", "Carlos"];
+    // let notas = [
+    // 	// cada elemento é um array com 4 notas, ex: [8, 7.5, 9, 10]
+    // ];
+
+    // > **DESAFIO:** Implemente um sistema completo onde o professor possa cadastrar notas, remover um aluno se necessário, visualizar relatórios e tudo validado adequadamente.
+
+
+    let alunos = ["João", "Maria", "Pedro", "Ana", "Carlos"];
+    let notas = []; 
+
+
+    function verificarNota(nota) {
+        while (isNaN(nota) || nota < 0 || nota > 10) {
+            alert("ERRO! Informe uma nota entre 0 e 10.");
+            let entrada = prompt("Informe novamente a nota:");
+            while (entrada.trim() === "") {
+                alert("Digite alguma coisa!");
+                entrada = prompt("Informe novamente a nota:");
+            }
+            nota = Number(entrada);
+        }
+        return nota;
+    }
+    
+
+    function removerAluno(lista) {
+        for (let i = 0; i < lista.length; i++) {
+            let resposta = prompt(`Deseja remover o aluno ${lista[i]}? S-Sim N-Não`).toUpperCase();
+            while(!isNaN(resposta) || resposta !== "S" && resposta !== "N"){
+                alert(`Erro. informe Sim ou Não.`);
+                resposta = prompt(`Deseja remover o aluno ${lista[i]}? S-Sim N-Não`).toUpperCase();
+            }
+            if (resposta === "S") {
+                alert(`O aluno "${lista[i]}" foi removido.`);
+                lista.splice(i, 1);
+                i--; 
+            }
+        }
+
+        alert(`Lista atualizada: ${lista.join(", ")}`);
+        return lista;
+    }
+
+
+    function adicionarNotas(nomeAluno) {
+        let notasAluno = [];
+        let soma = 0;
+
+        for (let b = 1; b <= 4; b++) {
+            let nota = Number(prompt(`Informe a ${b}ª nota de ${nomeAluno}:`));
+            nota = verificarNota(nota);
+
+            notasAluno.push(nota);
+            soma += nota;
+        }
+
+        return notasAluno;
+    }
+
+
+    function calcularMedia(notasAluno) {
+        let soma = 0;
+        for (let n of notasAluno){
+            soma += n;
+        } 
+        return soma / 4;
+    }
+
+
+    function classificarDesempenho(media) {
+        if (media >= 9){
+            return `Excelente`;
+        } 
+        else if (media >= 7){
+            return `Bom`;
+        } 
+        else if (media >= 5){
+            return `Regular`;
+        } 
+        else{
+            return `Insuficiente`;
+        }
+    }
+
+
+    function gerarRelatorio() {
+        let msg = `Relatório final\n\n`;
+        for (let i = 0; i < alunos.length; i++) {
+            let media = calcularMedia(notas[i]);
+            let desempenho = classificarDesempenho(media);
+
+            msg += `Aluno: ${alunos[i]}\n Notas: ${notas[i].join(", ")}\n Média: ${media.toFixed(2)}\n Classificação: ${desempenho}\n`;
+        }
+
+        alert(msg);
+    }
+
+
+    let opcao;
+
+    do {
+        opcao = Number(prompt(`O que você quer fazer?  \n1. Cadastrar notas  \n2. Remover aluno  \n3. Ver relatório \n0. Sair`));
+
+        
+        if (opcao === 2) {
+            if (notas.length > 0) {
+                alert("Erro! Não é permitido remover alunos depois de cadastrar notas.");
+            } 
+            else {
+                alunos = removerAluno(alunos);
+            }
+        }
+
+        if (opcao === 1) {
+            notas = [];
+            for (let aluno of alunos) {
+                let notasAluno = adicionarNotas(aluno);
+                notas.push(notasAluno);
+            }
+            alert(`Todas as notas foram cadastradas com sucesso!`);
+        }
+
+        if (opcao === 3) {
+            if (alunos.length === 0){
+                alert(`Não sobraram alunos na classe!`);
+            }
+            else if (notas.length === 0 || notas.length !== alunos.length) {
+                alert("Erro! Cadastre as notas antes de gerar o relatório.");
+            }
+            else {
+                gerarRelatorio();
+            }
+        }
+
+
+        } while (opcao !== 0);
+
+</script>
